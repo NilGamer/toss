@@ -11,7 +11,6 @@
   --coin-size: clamp(11rem, 52vw, 16rem);
 }
 
-
 * { box-sizing: border-box; }
 
 html, body { height: 100%; }
