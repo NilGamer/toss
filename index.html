@@ -1,23 +1,52 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <meta http-equiv="X-UA-Compatible" content="IE-edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Toss</title>
-        <link rel="stylesheet" href="style.css">
-    </head>
-    <body>
-        <div class="container">
-            <div id="coin">
-                <div id="heads" class="heads"></div>
-                <div id="tails" class="tails"></div>
-            </div>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toss</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <h1 class="brand">Toss</h1>
+      <button id="mute" class="icon-btn" type="button" aria-pressed="false" aria-label="Mute sound" title="Sound on">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="wave" d="M15 9a4.5 4.5 0 0 1 0 6M17.5 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M4 10v4h3.5L12 18V6L7.5 10H4z" fill="currentColor"/><path class="slash" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </header>
 
-            <button id="flip">Flip the Coin</button>
-            <p><span id="status"></span></p>
+    <section class="stage" id="stage" aria-label="Coin">
+      <div class="glow" id="glow"></div>
+      <div id="toss">
+        <div id="coin">
+          <div id="heads" class="heads"></div>
+          <div id="tails" class="tails"></div>
         </div>
+      </div>
+      <div id="shadow"></div>
+    </section>
 
-        <script src="script.js"></script>
-    </body>
+    <p class="result" id="status" role="status" aria-live="polite">Ready when you are</p>
+
+    <button id="flip" class="flip-btn" type="button">Flip the coin</button>
+    <p class="hint">or press Space</p>
+
+    <section class="stats" aria-label="Results so far">
+      <div class="tally">
+        <div class="tally-item"><span class="tally-num" id="headsCount">0</span><span class="tally-label">Heads</span></div>
+        <div class="split" aria-hidden="true"><div class="split-bar" id="splitBar"></div></div>
+        <div class="tally-item right"><span class="tally-num" id="tailsCount">0</span><span class="tally-label">Tails</span></div>
+      </div>
+      <p class="streak" id="streak">No flips yet</p>
+      <ol class="history" id="history" aria-label="Last flips"></ol>
+      <button id="reset" class="link-btn" type="button">Reset stats</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
 </html>
