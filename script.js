@@ -13,6 +13,7 @@ const splitBar  = document.querySelector("#splitBar")
 const streakEl  = document.querySelector("#streak")
 const historyEl = document.querySelector("#history")
 
+
 const STORAGE_KEY = "toss-stats-v1"
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
